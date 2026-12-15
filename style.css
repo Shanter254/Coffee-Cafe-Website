@@ -1,0 +1,631 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Miniver&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+:root{
+    /*Colors*/
+    --white-color: #fff;
+    --dark-color: #252525;
+    --primary-color: #720f22;
+    --secondary-color: #f3961c;
+    --light-pink: #faf4f5;
+    --medium-gray-color: #ccc;
+
+    /*Font size*/
+    --font-size-s: 0.9rem; /*small text;0.9rem--14.4px*/
+    --font-size-n: 1rem;   /*normal text;1rem--16px*/
+    --font-size-m: 1.12rem;/*slightly bigger;1.12rem--17.92px*/
+    --font-size-l: 1.5rem; /*big text;1.5rem--24px*/
+    --font-size-xl: 2rem;  /*very big;2rem--32px*/
+    --font-size-xxl: 2.3rem;/*extra big;2.3px--36.8px*/
+
+    /*Font weight*/
+    --font-weight-normal: 400; /*normal;mainly on paragraph/general/normal text*/
+    --font-weight-medium: 500; /*medium;slightly thicker than normal text*/
+    --font-weight-semibold: 600; /*noticeably heavier*/
+    --font-weight-bold: 700; /*bold;Strong emphasis mainly reserved for major headings*/
+
+    /*Border radius*/
+    --border-radius-s: 8px; /*Small/Gentle corner rounging*/
+    --border-radius-m: 30px; /*Medium*/
+    --border-radius-circle: 50%; /*Cicle/Oval;turns an element into cicle when its width and height are equal*/
+
+    /*Site max-width*/
+    --site-max-width: 1300px; /*set a cap on how wide your main content container can stretch on a screen*/
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/*Stylings for whole site*/
+ul{
+    list-style: none;/*removes the default bullet points*/
+}
+
+a{
+    text-decoration: none;/*removes the default text decoration*/
+}
+
+button {
+    cursor: pointer;/*make the cursor a pointer when hovering over buttons like a hand pointer*/
+    border: none;/*remove the default border of buttons*/
+    background: none;/*remove the default background of buttons*/
+}
+
+img {
+    width: 100%;
+}
+
+.section-content/*HERO*/ {
+    margin: 0 auto;/*0-no top and bottom margin;auto-authomatically distributes the available space btwn the left and the right margins*/
+    padding: 0 20px;/*no padding at the top and bottom;20px-of padding on the left and right*/
+    max-width: var(--site-max-width);/*it prevents the section frm becoming wider than the maximum width(1300px)*/
+}
+
+.section-title/*About us/Our menu/Testimonials*/{
+    text-align: center;
+    padding: 60px 0 100px;
+    text-transform: uppercase;
+    font-size: var(--font-size-xl);
+}
+
+.section-title::after{ /*add a small decorative line authomatically after an element;after-means an extra element after the selected element's content*/ 
+    background: var(--secondary-color);
+    content:"";
+    width: 80px;
+    height: 5px;
+    display: block;
+    margin: 10px auto 0;/*auto;automatically centers it horizontally*/
+    border-radius: var(--border-radius-s);
+}
+
+/*Navbar styling*/
+header {
+    position: fixed;/*make the navbar stay in place when scrolling*/
+    width: 100%;/*make the navbar stretch across the entire width of the screen*/
+    z-index: 5;/*make sure the navbar is always on top of other content*/
+    background: var(--primary-color);
+}
+
+header .navbar{
+    display: flex;/*placing the elements into same horizontal line*/
+    padding: 20px;/*adds 20px of space inside the navbar on all 4 sides*/
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar .nav-logo .logo-text/*☕coffee*/ {
+    color: var(--white-color);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+}
+
+.navbar .nav-menu/*controls the arrangements and spacing of the navigation links*/ {
+    display: flex;/*arrange the navigation links in a row*/
+    gap: 10px;/*addind a 10px space in btwn them*/
+}
+
+.navbar .nav-menu .nav-link {
+    padding: 10px 18px;/*add space inside each navigation link;10px-top and bottom;18px-left and right*/
+    color: var(--white-color);
+    font-size: var(--font-size-n);
+    border-radius: var(--border-radius-m);
+    transition: 0.3s ease;/*makes visual changes happen smoothly over approximately 0.3s intead of changing instanly*/
+}
+
+.navbar .nav-menu .nav-link:hover/*hover-moving your mouse pointer over an element without clicking;when someone moves the mouse over a link,the text color changes to primary...the backgroung to secondary...*/{
+    color: var(--primary-color);
+    background: var(--secondary-color);
+}
+
+.navbar :where(#menu-close-button, #menu-open-button){
+    display: none;/*hide the menu open and close buttons by default on desktop screens--when the screen width is less than 900px we will show them using media queries*/
+}
+
+/*Hero Section Styling*/
+.hero-section{
+    min-height: 100vh;/*makes the section atleast screen height/brower window*/
+    background: var(--primary-color);
+}
+
+.hero-section .section-content{
+    display: flex;
+    align-items: center;
+    min-height: 100vh;/*make the section content take up the full height of the browser window*/
+    color: var(--white-color);
+    justify-content: space-between;/*place space btwn items*/
+}
+
+.hero-section .hero-details .title /*Title-Best coffee*/ {
+    font-size: var(--font-size-xxl);
+    color: var(--secondary-color);
+    font-family: "Miniver", sans-serif;
+}
+
+.hero-section .hero-details .subtitle /*Subtitle*/ {
+    margin-top: 8px;/*adds a small space above the subtitle*/
+    max-width: 70%;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+}
+
+.hero-section .hero-details .description /*Description*/ {
+    max-width: 70%;
+    margin-top: 24px;/*adds a larger space above the description*/
+    margin-right: 0;/*removes the right margin*/
+    margin-bottom: 40px;/*adds a larger space below the description*/
+    font-size: var(--font-size-m);
+}
+
+.hero-section .hero-details .buttons{
+    display: flex;
+    gap: 23px;
+}
+
+.hero-section .hero-details .button{
+    padding-top: 10px;
+    padding-right: 20px;
+    padding-bottom: 10px;
+    padding-left: 20px;
+    border: 2px solid transparent;/*initially the border is transparent, but when hovered over, it changes to the secondary color*/
+    color: var(--primary-color);
+    border-radius: var(--border-radius-m);
+    background: var(--secondary-color);
+    font-weight: var(--font-weight-medium);
+    transition: 0.3s ease;
+}
+
+.hero-section .hero-details .button:hover,
+.hero-section .hero-details .contact-us{
+    color: var(--white-color);
+    border-color: var(--white-color);
+    background: transparent;
+}
+
+.hero-section .hero-details .button:hover,
+.contact-us:hover{
+    color: var(--primary-color);
+    border-color: var(--secondary-color);
+    background: transparent;/*Upon pressing the buttons a transparent background is displayed*/
+}
+
+.hero-section .hero-image-wrapper/*the image wrapper is used to control the size of the image and its position on the screen*/{
+    max-width: 500px;
+    margin-right: 30px;
+}
+
+/*About section styling*/
+.about-section{
+    padding: 120px 0;
+    background: var(--light-pink);
+}
+
+.about-section .section-content{
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.about-section .about-image-wrapper .about-image{
+    width: 400px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: var(--border-radius-circle);
+}
+
+.about-section .about-details .section-title{
+    padding: 0;
+}
+
+.about-section .about-details {
+    max-width: 50%;
+}
+
+.about-section .about-details .text { /*p*/
+    line-height: 30px;/*controls the vertical space btwn the lines of the text*/
+    margin: 50px 0 30px;
+    text-align: center;
+    font-size: var(--font-size-n);
+}
+
+.about-section .social-link-list {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}
+
+.about-section .social-link-list .social-link {
+    color: var(--primary-color);
+    font-size: var(--font-size-m);
+    transition: 0.2s ease;
+}
+
+.about-section .social-link-list .social-link:hover {
+    color: var(--secondary-color);
+}
+
+/*Menu section styling*/
+.menu-section {
+    background: var(--dark-color);
+    color: var(--white-color);
+}
+
+.menu-section .menu-list {
+    display: flex;
+    flex-wrap: wrap;/*It allows itmes to move in the next line;e.g if you had 6 menu items-the first 3 can occupy the first row and the remaining 3 can move to the second row*/
+    gap: 110px;
+    align-items: center;
+    justify-content: space-between;/*The first item stays towards the left,the last item towards the right,and the available space is distributed btwn them*/
+}
+
+.menu-section .menu-list .menu-item {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    justify-content: space-between;
+    width: calc(100% / 3 - 110px);/*100%-full width of the available space then divide by 3 then subtract 110px;It makes room for approximately 3 menu items in a row,taking the spacing into consideration*/
+}
+
+.menu-section .menu-list .menu-item .menu-image {
+    max-width: 83%;/*This limits the maximum width of the image to 83% of its containing block*/
+    aspect-ratio: 1;/*This makes the image box have a 1:1 width-to-height ratio*/
+    margin-bottom: 15px;/*Separates the coffee image frm the name Hot Beverages*/
+    object-fit: contain;/*Conrols how an image fits inside its available box;contain-the entire img should remain visible without being cropped*/
+}
+
+.menu-section .menu-list .menu-item .name /*Sub-titles*/ {
+    margin: 12px 0;/*Creates 12px of space above and below the name;0-no additional margin on the left and right*/
+    font-size: var(--font-size-l);
+    font-weight: var(--font-weight-semibold);
+}
+
+.menu-section .menu-list .menu-item .text {
+    font-size: var(--font-size-n);
+}
+
+/*Testimonials section styling*/
+.testimonials-section {
+    padding: 50px 0 100px;
+    background: var(--light-pink);
+}
+
+.testimonials-section .slider-wrapper {
+    overflow: hidden;/*Means anything that goes outside the slider's visible area will be hidden;i.e if u have 5 testimonials but your screen can display only one at a time,the other testimonials will be hidden*/
+    margin: 0 60px 50px;
+}
+
+.testimonials-section .testimonial {
+    user-select: none;/*Prevents the users from highlighting the text or anything*/
+    display: flex;
+    padding: 35px;
+    text-align: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.testimonials-section .testimonial .user-image {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;/*It makes the image fill its specifies width and height without streching or distorting it*/
+    margin-bottom: 50px;/*Space btwn img and name*/
+    border-radius: var(--border-radius-circle);/*Img becomes circular*/
+}
+
+.testimonials-section .testimonial .name {
+    margin-bottom: 16px;/*Separates name frm feedback*/
+    font-size: var(--font-size-m);
+}
+
+.testimonials-section .testimonial .feedback {
+    line-height: 25px;/*It controls the vertical space btwn lines of text;It determines how close together / far apart lines of text appear;controls line spacing*/
+}
+
+.testimonials-section .swiper-pagination-bullet /*...*/ {
+    width: 13px;/*Makes each dot a 13px width*/
+    height: 13px;/*Makes each dot a 13px heigth*/
+    opacity: 1;
+    background: var(--secondary-color);
+}
+
+.testimonials-section .swiper-slide-button /*<>*/{
+    margin-top: -50px;/*Shifts the arrows slightly upwards so they line up nicely with the middle of the testimonial img*/
+    color: var(--secondary-color);
+    transition: 0.3s ease;
+}
+
+.testimonials-section .swiper-slide-button:hover {
+    color: var(--primary-color);
+}
+
+/*Gallery section styling*/
+.gallery-section {
+    padding: 50px 15px 100px;
+}
+
+.gallery-section .gallery-list {
+    display: flex;
+    flex-wrap: wrap;/*Allows the gallery items to wrap onto multiple lines if there isn't enough space on one line*/
+    gap: 32px;/*Creates a 32px space btwn each gallery item*/
+}
+
+.gallery-section .gallery-list .gallery-item {
+    overflow: hidden;/*Ensures that any content that exceeds the boundaries of the gallery item is hidden from view*/
+    border-radius: var(--border-radius-s);
+    width: calc(100% / 3 - 32px);/*Makes each gallery item occupy approximately one-third of the available width,minus 32px for spacing*/
+}
+
+.gallery-section .gallery-item .gallery-image {
+    width: 100%;/*Makes the image fill the entire width of its parent container*/
+    height: 100%;/*Makes the image fill the entire height of its parent container*/
+    cursor: zoom-in;/*Changes the cursor to a zoom-in icon when hovering over the image,indicating that it can be clicked to view a larger version*/
+    transition: 0.3s ease;/*Smoothly animates the scaling effect over 0.3 seconds*/
+}
+
+.gallery-section .gallery-item:hover .gallery-image {
+    transform: scale(1.3);/*Scales the image up by 1.3 times its original size when the gallery item is hovered over,creating a zoom-in effect*/
+}
+/*Contact us section styling*/
+.contact-section {
+    padding: 50px 0 100px;/*Prevents the body form from touching the edges of the section*/
+    background: var(--light-pink);
+}
+
+.contact-section .section-content {
+    display: flex;/*Arranges the contact info and contact form horizontally*/
+    gap: 48px;/*Gives space btwn contact info and contact form*/
+    align-items: flex-start;
+    justify-content: space-between;/*Pushes the contact info and form apart,leaving available space btwn them*/
+}
+
+.contact-section .contact-info-list .contact-info{
+    display: flex;/*Arranges the icon and its accompanying text horizontally*/
+    gap: 20px;/*Creates 20px of space btwn the icon and text*/
+    margin: 20px 0;/*Separates the information*/
+    align-items: center;
+}
+
+.contact-section .contact-info-list .contact-info i { /*i-displays the phone icon using font awesome*/
+    font-size: var(--font-size-m);
+}
+
+.contact-section .contact-form .form-input {
+    width: 100%;/*Should occupy the full width available frm its parent container*/
+    height: 50px;
+    padding: 0 12px;/*Creates space btwn the text typed by a visitor and input field's edge*/
+    outline: none;/*Is the line that appears around an element when i receives focus*/
+    margin-bottom: 16px;/*Creates 16px space below each input field*/
+    background: var(--white-color);/*Sets the background colour of the input field to white*/
+    border-radius: var(--border-radius-s);
+    border: 1px solid var(--medium-gray-color);/*Creates a border around the input field 1px;thickness of border, solid;continuous unbroken line, border color*/
+}
+
+.contact-section .contact-form {
+    max-width: 50%;/*means the contact form should occupy half of its containing block*/
+}
+
+.contact-section .contact-form .form-input:focus { /*focus-means an element is currently active or selected for interactions*/
+    border-color: var(--secondary-color);
+}
+
+.contact-section .contact-form textarea.form-input {
+    height: 100px;
+    padding: 12px;/*Creates 12px of space on all four sides inside message box*/
+    resize: vertical;/*Allows visitors to resize the message box vertically up and down*/
+}
+
+.contact-section .contact-form .submit-button {
+    background: var(--primary-color);
+    padding: 10px 26px;/*It makes the button bigger by creating apace inside it*/
+    font-size: var(--font-size-m);
+    font-weight: var(--font-weight-medium);
+    color: var(--white-color);
+    border-radius: var(--border-radius-m);
+    border: 1px solid var(--primary-color);
+    transition: 0.3s ease;/*Enables the transition of the button hover to change smoothly instead of suddenly*/
+}
+
+.contact-section .contact-form .submit-button:hover {
+    color: var(--primary-color);
+    background: transparent;
+} 
+
+/*Footer section styling*/
+.footer-section {
+    padding: 20px 0;/*Creates space inside the footer*/
+    background: var(--dark-color);
+}
+
+.footer-section .section-content {
+    display: flex;
+    align-items: center;/*Aligns the itemsvertically alond the centre of the flex container*/
+    justify-content: space-between;
+}
+
+.footer-section :where(.copyright-text, .social-link, .policy-link) { /*where-allows you to group multiple selectors together*/
+    color: var(--white-color);
+    transition: 0.2s ease;
+}
+
+.footer-section .social-link-list {
+    display: flex;
+    gap: 25px;
+}
+
+.footer-section .social-link-list .social-link {
+    font-size: var(--font-size-l);
+}
+
+.footer-section .social-link-list .social-link:hover,
+.footer-section .policy-text .policy-link:hover {
+    color: var(--secondary-color);
+}
+
+.footer-section .policy-text .separator { /*&bull;*/
+    margin: 0 5px;
+    color: var(--white-color);
+}
+
+/*Responsive media query code for max width 1024px - this helps arrange coffee menu items properly on medium-sized screens such as tablets/smaller laptops*/ 
+@media screen and (max-width: 1024px) /*When the screen width is <=1024px it creates a gap of 60px btwn the items and calculates the width of each item*/{
+    .menu-section .menu-list {
+        gap: 60px;
+    }
+
+    .menu-section .menu-list .menu-item {
+        width: calc(100% / 3 - 60px);
+    }
+}
+
+@media screen and (max-width: 900px)/*styles here run when the screen width is 900px or less--mostly on small tablets and large phones for desktop its >=900px;before-its purpose is to standout while the rest of the */{
+     :root {
+            --font-size-m: 1rem;/*medium;1rem--16px*/
+            --font-size-l: 1.3rem; /*large;1.3rem--20.8px*/
+            --font-size-xl: 1.5rem;  /*extra large;1.5rem--24px*/
+            --font-size-xxl: 1.8rem;/*double extra large;1.8rem--28.8px*/
+     }
+
+     body.show-mobile-menu header::before{/*js;create a background overlay when the mobile navigation menu is open*/
+        content: "";
+        position: fixed;/*keeps the overlay fixed relative to the browser window,even when the page scrolls*/
+        left: 0;/*positions the overlay against the left edge of the screen*/
+        top: 0;/*positions the overlay againsts the top edge of the screen*/
+        height: 100%;/*sets the height 100%of its containing block*/
+        width: 100%;/*makes the overlay occupy the full available width*/
+        backdrop-filter: blur(5px);/*Blurs the content behind the overlay*/
+        background: rgba(0,0,0,0.2);/*Creates a slightly transparent black background--red-0,green-0,blue-0,transparent level(20%)*/
+     }
+
+    .navbar :where(#menu-close-button, #menu-open-button){
+        font-size:var(--font-size-m);
+        display: block;/*show the menu open and close buttons on mobile screens*/
+    }
+
+    .navbar #menu-close-button{
+        position:absolute;/*position it on top of the nav menu*/
+        right: 30px;/*position it 30px from the right edge of the screen*/
+        top: 30px;/*position it 30px from the top edge of the screen*/
+    }
+
+     .navbar #menu-open-button{
+        color: var(--white-color);
+     }
+
+    .navbar .nav-menu{
+        background: var(--white-color);
+        display: block;/*display the nav menu as a block on mobile screens*/
+        position: fixed;/*position it relative to the viewport so that it stays in place when scrolling*/
+        left: -300px;/*position it at the left edge of the screen*/
+        top: 0;/*position it at the top edge of the screen*/
+        width: 300px;
+        height: 100%;
+        display: flex;/*display the nav menu as a flex container on mobile screens*/
+        flex-direction: column;/*stack the nav items vertically on mobile screens*/
+        align-items: center;/*center the nav items horizontally on mobile screens*/
+        padding-top: 100px;/*add some padding to the top of the nav menu on mobile screens*/
+        transition: left 0.2s ease;
+    }
+
+    body.show-mobile-menu .navbar .nav-menu/*js*/ {
+        left: 0;
+    }
+
+    .navbar .nav-menu .nav-link{
+        color: var(--dark-color);/*change the color of the nav links to dark on mobile screens*/
+        display: block;
+        margin-top: 16px;/*add some margin to the top of the nav links on mobile screens*/
+        font-size: var(--font-size-m);
+    }
+
+    .hero-section .section-content/*for smaller screens*/{
+        gap: 50px;
+        text-align: center;
+        padding: 30px 20px 20px;
+        flex-direction: column-reverse;
+        justify-content: center;
+    }
+
+    .hero-section .hero-details :is(.subtitle, .description), .about-section .about-details, .contact-section .contact-form {
+        max-width: 100%; /*is-allows u to group selectors together i.e.it selects either.. 100% allows the selected elements to use upto 100% of the available space*/
+    }
+
+    .hero-section .hero-details .buttons{
+        justify-content: center;
+    }
+
+    .hero-section .hero-image-wrapper {
+        max-width: 270px;
+        margin-right: 0;/*it remmoves extra space on the right side of the image wrapper*/
+    }
+
+    /*Arranges About section items vertically*/
+    .about-section .section-content {
+        gap: 60px;/*space btwn the about photo and its details*/
+        flex-direction: column-reverse;/*changes the items frm raw to column upon using a mobile;reverse form*/
+    }
+
+    /*Controls the About section image*/
+    .about-section .about-image-wrapper .about-image {
+        width: 100%;
+        height: 100%;
+        max-width: 250px;
+        aspect-ratio: 1;/*sets a 1:1 width-height ratio*/
+    }
+
+    .menu-section .menu-list {
+        gap: 30px;/*creates a 30px space btwn each menu items*/
+    }
+
+    .menu-section .menu-list .menu-item {
+        width: calc(100% / 2 - 60px);/*100%-full width of the available space then divide by 2 then subtract 60px;It makes each item occupy approximately half the available width,minus 60px;It hepls arrange the menu items in 2 columns*/
+    }
+
+    .menu-section .menu-list .menu-item .menu-image {
+        max-width: 200px;/*prevents the image frm becoming wider than 200px*/
+    }
+
+    .gallery-section .gallery-list {
+        gap: 30px;/*display 30px gap btwn the image items*/
+    }
+
+    .gallery-section .gallery-list .gallery-item {
+        width: calc(100% / 2 - 30px);/*Makes each gallery item occupy approximately half of the available width,minus 30px for spacing*/
+    }
+
+    .contact-section .section-content {
+        align-items: center;/*Helps positions items in the centre*/
+        flex-direction: column-reverse;/*Appears horizontally in reverse order*/
+    }
+}
+
+/*Responsive media query code for max width 640px - this helps arrange coffee menu items properly on small screens such as phones-makes each menu item full width */
+@media screen and (max-width: 640px) {
+    .menu-section .menu-list .menu-item,
+    .gallery-section .gallery-list .gallery-item {
+        width: 100%;/*Each menu items/gallery items occupy the full available width of its parent container*/
+    }
+
+    .menu-section .menu-list{
+        gap: 60px;/*Creates a 60px gap btwn the menu items*/
+    }
+
+    .testimonials-section .slider-wrapper {
+        margin: 0 0 30px;/*removes the left and right margins of the slider wrapper;space btwn feedback and ...*/
+
+    }
+
+    .testimonials-section .swiper-slide-button {
+        display: none;/*Removes <>*/
+    }
+
+    .footer-section .section-content {
+        flex-direction: column;/*Changes the items frm raw to column on small screens*/
+        gap: 20px;/*Prevents items frm appearing too close by creating 20px space btwn the footer items*/
+    }
+}
